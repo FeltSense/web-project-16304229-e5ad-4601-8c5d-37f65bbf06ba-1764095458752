@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🎨 DESIGN CONTRACT - Brand Colors & Fonts */
+:root {
+  /* Typography */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Sora', system-ui, sans-serif;
+  
+  /* Brand Colors - USE THESE! */
+  --brand-primary: theme('colors.indigo.600');
+  --brand-primary-hover: theme('colors.indigo.700');
+  --brand-secondary: theme('colors.slate.900');
+  --brand-accent: theme('colors.emerald.500');
+  --brand-primary-light: theme('colors.indigo.50');
+}
+
+html { 
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  @apply text-slate-500;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  @apply text-white font-bold tracking-tight leading-[1.1];
+}
+
+/* 🎨 DESIGN CONTRACT ENFORCED CLASSES */
+/* Use these in components for consistency! */
+.text-brand-primary { 
+  color: var(--brand-primary); 
+}
+
+.bg-brand-primary { 
+  background-color: var(--brand-primary); 
+}
+
+.bg-brand-primary-light { 
+  background-color: var(--brand-primary-light); 
+}
+
+.border-brand-primary { 
+  border-color: var(--brand-primary); 
+}
+
+/* Premium Typography Scale */
+.heading-xl {
+  @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1];
+}
+
+.heading-lg {
+  @apply text-3xl md:text-4xl font-bold tracking-tight leading-[1.1];
+}
+
+.heading-md {
+  @apply text-xl md:text-2xl font-semibold;
+}
+
+/* Premium Button Styles */
+.btn-primary {
+  @apply bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl px-8 py-4 transition-all duration-300 shadow-sm hover:shadow-md;
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-slate-50 text-slate-900 font-semibold rounded-xl px-8 py-4 transition-all duration-300 shadow-sm hover:shadow-md border border-slate-200;
+}
+
+/* Premium Card Styles */
+.card-premium {
+  @apply bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300;
+}
+
+/* Smooth Animations */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle Gradient Text for Special Headings */
+.gradient-text {
+  @apply bg-gradient-to-r from-indigo-600 to-emerald-500 bg-clip-text text-transparent;
+}
+
+/* Premium Focus States */
+*:focus-visible {
+  @apply outline-none ring-2 ring-indigo-600 ring-offset-2 rounded-lg;
+}
+
+/* Smooth Transitions for Interactive Elements */
+a, button {
+  @apply transition-all duration-300;
+}
+
+/* Image Optimization */
+img {
+  @apply select-none;
+}
